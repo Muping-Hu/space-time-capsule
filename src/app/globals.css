@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0B0F19;
+  --neon-cyan: #00e5ff;
+  --neon-purple: #a855f7;
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: #e0e0e0;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.15);
+  border-radius: 999px;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.2);
+  color: #fff;
+}
+
+input, textarea, select {
+  font-size: 16px !important;
+}
+
+@keyframes nebula-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.08; }
+  33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.12; }
+  66% { transform: translate(-20px, 15px) scale(0.95); opacity: 0.06; }
+}
+
+.nebula-bg::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 229, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(0, 100, 255, 0.04) 0%, transparent 50%);
+  animation: nebula-drift 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
